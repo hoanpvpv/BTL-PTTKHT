@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1" fx:controller="quanlynhahang.OrderFoodCtr" prefHeight="600.0" prefWidth="800.0">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #f0f0f0;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Chọn bàn:" style="-fx-font-size: 14px;"/>
+            <ComboBox fx:id="tableComboBox" prefWidth="150" promptText="Chọn bàn"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Danh sách món ăn" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <VBox fx:id="foodMenuVBox" spacing="5" style="-fx-border-color: black; -fx-border-width: 1;">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <!-- Các món ăn sẽ được thêm động từ controller -->
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="20" style="-fx-border-color: black; -fx-border-width: 2;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Phần thông tin bên trái -->
+            <VBox spacing="15">
+                <TextField fx:id="customerNameField" promptText="Tên Khách hàng" prefWidth="250"/>
+                <TextField fx:id="staffNameField" text="Tên Nhân viên phục vụ: Nguyễn Văn A" prefWidth="250" editable="false"/>
+                <Button fx:id="actionButton" text="TẠO ĐƠN" style="-fx-font-size: 14px; -fx-padding: 10 20;">
+                    <font>
+                        <Font name="System Bold" size="14.0"/>
+                    </font>
+                </Button>
+            </VBox>
+
+            <!-- Phần bảng món đã gọi bên phải -->
+            <VBox spacing="10" style="-fx-border-color: black; -fx-border-width: 1;">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Label text="Các món đã gọi" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+                <TableView fx:id="menuFood" prefHeight="200" prefWidth="300">
+                    <columns>
+                        <TableColumn fx:id="foodNameColumn" text="Tên món" prefWidth="100"/>
+                        <TableColumn fx:id="quantityColumn" text="Số lượng" prefWidth="80"/>
+                        <TableColumn fx:id="priceColumn" text="Tiền tạm tính" prefWidth="120"/>
+                    </columns>
+                </TableView>
+                <Label fx:id="totalPriceLabel" text="Tổng tiền tạm tính: 0 VND" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            </VBox>
+        </HBox>
+    </bottom>
+
+</BorderPane>
